@@ -19,7 +19,75 @@ interface Ripple {
   alpha: number;
 }
 
-export function InteractiveBackground() {
+type IntensityMode = 'subtle' | 'expressive';
+
+/**
+ * Reversible intensity switch:
+ * - 'subtle' (default): calm, reading-first background reaction
+ * - 'expressive': stronger original magnetic grid & glow
+ */
+const ACTIVE_INTENSITY: IntensityMode = 'subtle';
+
+const INTENSITY_PRESETS = {
+  subtle: {
+    haloRadius: 300,
+    haloDark: 0.045,
+    haloLight: 0.03,
+    influenceRadius: 175,
+    ambientDrift: 0.7,
+    pushStrength: 9,
+    ripplePush: 8,
+    rippleRingDark: 0.15,
+    rippleRingLight: 0.11,
+    edgeDark: 0.15,
+    edgeLight: 0.12,
+    spokeRadius: 96,
+    spokeDark: 0.11,
+    spokeLight: 0.08,
+    dotBaseDark: 0.09,
+    dotBaseLight: 0.09,
+    dotBoostDark: 0.38,
+    dotBoostLight: 0.35,
+    dotBaseRadius: 1.05,
+    dotBoostRadius: 1.0,
+    crosshairThreshold: 0.72,
+    crosshairArm: 3.2,
+    crosshairDark: 0.45,
+    crosshairLight: 0.38,
+  },
+  expressive: {
+    haloRadius: 360,
+    haloDark: 0.085,
+    haloLight: 0.055,
+    influenceRadius: 215,
+    ambientDrift: 1.4,
+    pushStrength: 17,
+    ripplePush: 16,
+    rippleRingDark: 0.28,
+    rippleRingLight: 0.22,
+    edgeDark: 0.3,
+    edgeLight: 0.24,
+    spokeRadius: 118,
+    spokeDark: 0.22,
+    spokeLight: 0.16,
+    dotBaseDark: 0.14,
+    dotBaseLight: 0.13,
+    dotBoostDark: 0.72,
+    dotBoostLight: 0.68,
+    dotBaseRadius: 1.15,
+    dotBoostRadius: 1.6,
+    crosshairThreshold: 0.62,
+    crosshairArm: 4.5,
+    crosshairDark: 0.9,
+    crosshairLight: 0.75,
+  },
+} as const;
+
+export function InteractiveBackground({
+  intensity = ACTIVE_INTENSITY,
+}: {
+  intensity?: IntensityMode;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme } = useTheme();
   const themeRef = useRef(theme);
@@ -36,6 +104,7 @@ export function InteractiveBackground() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const cfg = INTENSITY_PRESETS[intensity];
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let prefersReducedMotion = reducedMotionQuery.matches;
 
@@ -104,12 +173,12 @@ export function InteractiveBackground() {
     const drawStatic = () => {
       ctx.clearRect(0, 0, width, height);
       const { dot } = getPaletteRgb();
-      const baseAlpha = themeRef.current === 'dark' ? 0.13 : 0.12;
+      const baseAlpha = themeRef.current === 'dark' ? cfg.dotBaseDark : cfg.dotBaseLight;
       ctx.fillStyle = `rgba(${dot}, ${baseAlpha})`;
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         ctx.beginPath();
-        ctx.arc(n.baseX, n.baseY, 1.1, 0, Math.PI * 2);
+        ctx.arc(n.baseX, n.baseY, cfg.dotBaseRadius, 0, Math.PI * 2);
         ctx.fill();
       }
     };
@@ -135,8 +204,8 @@ export function InteractiveBackground() {
         x: e.clientX,
         y: e.clientY,
         radius: 0,
-        maxRadius: Math.min(Math.max(width, height) * 0.42, 460),
-        alpha: 0.75,
+        maxRadius: Math.min(Math.max(width, height) * 0.36, 380),
+        alpha: 0.65,
       });
       if (ripples.length > 4) ripples.shift();
     };
@@ -162,21 +231,19 @@ export function InteractiveBackground() {
       const isDark = themeRef.current === 'dark';
       const { dot, accent } = getPaletteRgb();
 
-      // Smooth pointer tracking
       const targetPresence = pointer.active ? 1 : 0;
       pointer.presence += (targetPresence - pointer.presence) * Math.min(1, dt * 8);
       if (pointer.active) {
-        const follow = Math.min(1, dt * 16);
+        const follow = Math.min(1, dt * 15);
         pointer.smoothX += (pointer.x - pointer.smoothX) * follow;
         pointer.smoothY += (pointer.y - pointer.smoothY) * follow;
       }
 
-      // Advance click ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rip = ripples[i];
-        rip.radius += dt * 440;
+        rip.radius += dt * 400;
         const progress = rip.radius / rip.maxRadius;
-        rip.alpha = Math.max(0, (1 - progress) * (1 - progress) * 0.7);
+        rip.alpha = Math.max(0, (1 - progress) * (1 - progress) * 0.6);
         if (progress >= 1) {
           ripples.splice(i, 1);
         }
@@ -184,35 +251,35 @@ export function InteractiveBackground() {
 
       // 1. Soft interactive radial aura following pointer
       if (pointer.presence > 0.01) {
-        const haloRadius = 360;
         const halo = ctx.createRadialGradient(
           pointer.smoothX,
           pointer.smoothY,
           0,
           pointer.smoothX,
           pointer.smoothY,
-          haloRadius
+          cfg.haloRadius
         );
-        const peak = (isDark ? 0.085 : 0.055) * pointer.presence;
+        const peak = (isDark ? cfg.haloDark : cfg.haloLight) * pointer.presence;
         halo.addColorStop(0, `rgba(${accent}, ${peak})`);
-        halo.addColorStop(0.45, `rgba(${accent}, ${peak * 0.35})`);
+        halo.addColorStop(0.45, `rgba(${accent}, ${peak * 0.32})`);
         halo.addColorStop(1, `rgba(${accent}, 0)`);
         ctx.fillStyle = halo;
         ctx.fillRect(0, 0, width, height);
       }
 
-      // 2. Update spring physics & energy for every lattice node
-      const influenceRadius = 215;
+      // 2. Update spring physics & energy for lattice nodes
+      const influenceRadius = cfg.influenceRadius;
       const springK = 140;
-      const damping = 12;
+      const damping = 13;
 
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        let targetOx = Math.sin(timeSec * 0.7 + n.baseX * 0.012 + n.baseY * 0.012) * 1.4;
-        let targetOy = Math.cos(timeSec * 0.65 + n.baseY * 0.012 - n.baseX * 0.01) * 1.4;
+        let targetOx =
+          Math.sin(timeSec * 0.65 + n.baseX * 0.012 + n.baseY * 0.012) * cfg.ambientDrift;
+        let targetOy =
+          Math.cos(timeSec * 0.6 + n.baseY * 0.012 - n.baseX * 0.01) * cfg.ambientDrift;
         let energy = 0;
 
-        // Magnetic repulsion / displacement around pointer
         if (pointer.presence > 0.01) {
           const dx = n.baseX - pointer.smoothX;
           const dy = n.baseY - pointer.smoothY;
@@ -221,37 +288,35 @@ export function InteractiveBackground() {
             const dist = Math.sqrt(distSq);
             const t = 1 - dist / influenceRadius;
             const ease = t * t * (3 - 2 * t) * pointer.presence;
-            const push = ease * 17;
+            const push = ease * cfg.pushStrength;
             targetOx += (dx / dist) * push;
             targetOy += (dy / dist) * push;
             energy = Math.max(energy, ease);
           }
         }
 
-        // Click shockwave ripples
         for (let r = 0; r < ripples.length; r++) {
           const rip = ripples[r];
           const dx = n.baseX - rip.x;
           const dy = n.baseY - rip.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          const band = 56;
+          const band = 48;
           const delta = Math.abs(dist - rip.radius);
           if (delta < band && dist > 0.001) {
             const wave = (1 - delta / band) * rip.alpha;
-            targetOx += (dx / dist) * wave * 16;
-            targetOy += (dy / dist) * wave * 16;
-            energy = Math.max(energy, wave * 1.15);
+            targetOx += (dx / dist) * wave * cfg.ripplePush;
+            targetOy += (dy / dist) * wave * cfg.ripplePush;
+            energy = Math.max(energy, wave * 0.9);
           }
         }
 
-        // Spring integration
         const ax = (targetOx - n.ox) * springK - n.vx * damping;
         const ay = (targetOy - n.oy) * springK - n.vy * damping;
         n.vx += ax * dt;
         n.vy += ay * dt;
         n.ox += n.vx * dt;
         n.oy += n.vy * dt;
-        n.energy += (energy - n.energy) * Math.min(1, dt * 14);
+        n.energy += (energy - n.energy) * Math.min(1, dt * 13);
       }
 
       // 3. Draw hairline connecting vectors between energized neighbors
@@ -260,17 +325,16 @@ export function InteractiveBackground() {
         for (let c = 0; c < cols; c++) {
           const idx = r * cols + c;
           const n = nodes[idx];
-          if (n.energy < 0.04) continue;
+          if (n.energy < 0.05) continue;
 
           const x1 = n.baseX + n.ox;
           const y1 = n.baseY + n.oy;
 
-          // Right neighbor
           if (c + 1 < cols) {
             const nr = nodes[idx + 1];
             const pairEnergy = Math.max(n.energy, nr.energy);
-            if (pairEnergy > 0.05) {
-              const alpha = pairEnergy * (isDark ? 0.3 : 0.24);
+            if (pairEnergy > 0.06) {
+              const alpha = pairEnergy * (isDark ? cfg.edgeDark : cfg.edgeLight);
               ctx.strokeStyle = `rgba(${accent}, ${alpha})`;
               ctx.beginPath();
               ctx.moveTo(x1, y1);
@@ -279,12 +343,11 @@ export function InteractiveBackground() {
             }
           }
 
-          // Bottom neighbor
           if (r + 1 < rows) {
             const nb = nodes[idx + cols];
             const pairEnergy = Math.max(n.energy, nb.energy);
-            if (pairEnergy > 0.05) {
-              const alpha = pairEnergy * (isDark ? 0.3 : 0.24);
+            if (pairEnergy > 0.06) {
+              const alpha = pairEnergy * (isDark ? cfg.edgeDark : cfg.edgeLight);
               ctx.strokeStyle = `rgba(${accent}, ${alpha})`;
               ctx.beginPath();
               ctx.moveTo(x1, y1);
@@ -293,13 +356,15 @@ export function InteractiveBackground() {
             }
           }
 
-          // Delicate vector spokes toward cursor when close
-          if (pointer.presence > 0.05 && n.energy > 0.42) {
+          if (pointer.presence > 0.05 && n.energy > 0.48) {
             const dx = x1 - pointer.smoothX;
             const dy = y1 - pointer.smoothY;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 118) {
-              const spokeAlpha = (1 - dist / 118) * pointer.presence * (isDark ? 0.22 : 0.16);
+            if (dist < cfg.spokeRadius) {
+              const spokeAlpha =
+                (1 - dist / cfg.spokeRadius) *
+                pointer.presence *
+                (isDark ? cfg.spokeDark : cfg.spokeLight);
               ctx.strokeStyle = `rgba(${accent}, ${spokeAlpha})`;
               ctx.beginPath();
               ctx.moveTo(x1, y1);
@@ -313,7 +378,7 @@ export function InteractiveBackground() {
       // 4. Draw subtle click shockwave ring outlines
       for (let r = 0; r < ripples.length; r++) {
         const rip = ripples[r];
-        ctx.strokeStyle = `rgba(${accent}, ${rip.alpha * (isDark ? 0.28 : 0.22)})`;
+        ctx.strokeStyle = `rgba(${accent}, ${rip.alpha * (isDark ? cfg.rippleRingDark : cfg.rippleRingLight)})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
@@ -321,24 +386,25 @@ export function InteractiveBackground() {
       }
 
       // 5. Draw lattice precision dots & micro-crosshairs
-      const baseAlpha = isDark ? 0.14 : 0.13;
+      const baseAlpha = isDark ? cfg.dotBaseDark : cfg.dotBaseLight;
+      const boostAlpha = isDark ? cfg.dotBoostDark : cfg.dotBoostLight;
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         const x = n.baseX + n.ox;
         const y = n.baseY + n.oy;
         const e = n.energy;
 
-        const radius = 1.15 + e * 1.6;
-        const alpha = Math.min(0.9, baseAlpha + e * (isDark ? 0.72 : 0.68));
-        ctx.fillStyle = `rgba(${e > 0.2 ? accent : dot}, ${alpha})`;
+        const radius = cfg.dotBaseRadius + e * cfg.dotBoostRadius;
+        const alpha = Math.min(0.65, baseAlpha + e * boostAlpha);
+        ctx.fillStyle = `rgba(${e > 0.25 ? accent : dot}, ${alpha})`;
         ctx.beginPath();
         ctx.arc(x, y, radius, 0, Math.PI * 2);
         ctx.fill();
 
-        // Crisp miniature architectural crosshair on peak-activated nodes
-        if (e > 0.62) {
-          const arm = 4.5 * ((e - 0.62) / 0.38);
-          ctx.strokeStyle = `rgba(${accent}, ${(e - 0.62) * (isDark ? 0.9 : 0.75)})`;
+        if (e > cfg.crosshairThreshold) {
+          const ratio = (e - cfg.crosshairThreshold) / (1 - cfg.crosshairThreshold);
+          const arm = cfg.crosshairArm * ratio;
+          ctx.strokeStyle = `rgba(${accent}, ${ratio * (isDark ? cfg.crosshairDark : cfg.crosshairLight)})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(x - arm, y);
@@ -391,7 +457,7 @@ export function InteractiveBackground() {
       document.documentElement.removeEventListener('pointerleave', handlePointerLeave);
       reducedMotionQuery.removeEventListener('change', handleMotionChange);
     };
-  }, []);
+  }, [intensity]);
 
   return (
     <canvas
