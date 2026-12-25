@@ -140,22 +140,27 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="min-h-[260px] lg:min-h-[290px]"
           >
-            <div className="relative flex h-full flex-col justify-between p-4">
-              <div className="relative flex-1 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-gradient-to-br from-[var(--bg-chip)] via-transparent to-[var(--accent-soft)]">
+            <div className="relative flex h-full flex-col justify-between p-3.5">
+              <div className="relative h-[340px] w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-gradient-to-br from-[var(--bg-chip)] via-transparent to-[var(--accent-soft)] sm:h-[300px] lg:h-[315px]">
                 {!photoFailed ? (
-                  <img
-                    src={PROFILE.photoPath}
-                    alt={t({
-                      es: 'Foto profesional de Sergio Sampedro Guerrero',
-                      en: 'Professional portrait of Sergio Sampedro Guerrero',
-                    })}
-                    onError={() => setPhotoFailed(true)}
-                    className="h-full min-h-[210px] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
+                  <>
+                    <img
+                      src={PROFILE.photoPath}
+                      alt={t({
+                        es: 'Foto profesional de Sergio Sampedro Guerrero',
+                        en: 'Professional portrait of Sergio Sampedro Guerrero',
+                      })}
+                      onError={() => setPhotoFailed(true)}
+                      className="h-full w-full object-cover object-[50%_14%] transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 via-black/15 to-transparent"
+                    />
+                  </>
                 ) : (
-                  <div className="flex h-full min-h-[210px] flex-col items-center justify-center p-6 text-center">
+                  <div className="flex h-full flex-col items-center justify-center p-6 text-center">
                     <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] font-display text-3xl font-extrabold tracking-tight text-[var(--accent)] shadow-inner">
                       {PROFILE.initials}
                     </div>
@@ -169,7 +174,7 @@ export function Hero() {
                 )}
 
                 {/* Subtle glass bottom caption overlay */}
-                <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl border border-white/10 bg-zinc-950/70 px-3 py-1.5 backdrop-blur-md">
+                <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl border border-white/15 bg-black/65 px-3 py-1.5 backdrop-blur-md">
                   <span className="font-mono text-[11px] font-medium text-zinc-100">
                     @exenz-dev
                   </span>
