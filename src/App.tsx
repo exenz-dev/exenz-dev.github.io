@@ -1,5 +1,6 @@
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import { useLanguage } from './context/LanguageContext';
+import { InteractiveBackground } from './components/InteractiveBackground';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -21,6 +22,9 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="bg-architectural-grid relative min-h-screen">
+        {/* Reactive interactive monochrome lattice canvas */}
+        <InteractiveBackground />
+
         {/* Skip link for keyboard accessibility */}
         <a
           href="#main-content"
@@ -29,28 +33,30 @@ export default function App() {
           {t({ es: 'Saltar al contenido principal', en: 'Skip to main content' })}
         </a>
 
-        {/* Subtle cobalt scroll progress hairline */}
+        {/* Subtle scroll progress hairline */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX }}
           className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-[var(--accent)]"
         />
 
-        <Navbar />
+        <div className="relative z-10">
+          <Navbar />
 
-        <main
-          id="main-content"
-          className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
-        >
-          <Hero />
-          <About />
-          <Projects />
-          <TechStack />
-          <Education />
-          <Contact />
-        </main>
+          <main
+            id="main-content"
+            className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+          >
+            <Hero />
+            <About />
+            <Projects />
+            <TechStack />
+            <Education />
+            <Contact />
+          </main>
 
-        <Footer />
+          <Footer />
+        </div>
       </div>
     </MotionConfig>
   );
