@@ -412,46 +412,46 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'apache-cdn-streaming',
+    id: 'cdn-asset-streaming',
     origin: 'university',
     originBadge: { es: 'Proyecto universitario', en: 'University project' },
     categoryId: 'systems-net',
-    categoryLabel: { es: 'Sistemas y Redes', en: 'Systems & Networks' },
+    categoryLabel: { es: 'Sistemas y Redes / CDN', en: 'Systems & Networks / CDN' },
     title: {
-      es: 'Apache HTTP desde fuente y CDN Streaming',
-      en: 'Apache HTTP Server from Source & CDN Streaming',
+      es: 'Distribución y Caching de Activos Multimedia en CDN',
+      en: 'Distributed Multimedia Asset Caching via CDN',
     },
     subtitle: {
-      es: 'Compilación de Apache 2.4 en Linux y caching distribuido',
-      en: 'Compiling Apache 2.4 on Linux & distributed asset caching demo',
+      es: 'Demostración de entrega de recursos multimedia con GitHub y jsDelivr',
+      en: 'Multimedia asset delivery & caching demo using GitHub and jsDelivr',
     },
     shortSummary: {
-      es: 'Compilación y configuración de Apache HTTP Server 2.4 desde fuente en Linux (APR/PCRE/Expat, virtual hosts, htpasswd, depuración con logs y telnet) y demo documentada de caching CDN con GitHub y jsDelivr.',
-      en: 'Built and configured Apache HTTP Server 2.4 from source on Linux (APR/PCRE/Expat, virtual hosts, htpasswd, logs & telnet debugging) alongside a documented CDN caching demo with GitHub and jsDelivr.',
+      es: 'Demostración documentada de distribución y caching de activos multimedia en CDN, empleando GitHub como origen y jsDelivr para servir y cachear recursos de forma distribuida.',
+      en: 'Documented demonstration of multimedia asset distribution and caching on a CDN, using GitHub as the origin and jsDelivr for distributed edge delivery and caching.',
     },
     fullSummary: {
-      es: 'Compilación y configuración de Apache HTTP Server 2.4 desde código fuente en Linux (APR/PCRE/Expat, virtual hosts, htpasswd, depuración con logs y telnet) junto a demostración documentada de caching distribuido con GitHub y jsDelivr.',
-      en: 'Compiled and configured Apache HTTP Server 2.4 from source on Linux (APR/PCRE/Expat, virtual hosts, htpasswd authentication, log & telnet protocol debugging) paired with a documented distributed caching demonstration using GitHub and jsDelivr.',
+      es: 'Demostración universitaria documentada centrada en la distribución y caching de activos multimedia mediante una CDN, utilizando GitHub como repositorio origen y la red jsDelivr para optimizar la entrega y caché distribuida de contenidos.',
+      en: 'Documented university demonstration focused on distributing and caching multimedia assets via a Content Delivery Network (CDN), using GitHub as the origin repository and jsDelivr for optimized distributed delivery and caching.',
     },
     facts: [
-      { es: 'Apache HTTP 2.4 desde código fuente', en: 'Apache HTTP 2.4 compiled from source' },
-      { es: 'Virtual hosts, htpasswd y jsDelivr CDN', en: 'Virtual hosts, htpasswd & jsDelivr CDN' },
+      { es: 'GitHub como origen', en: 'GitHub as origin' },
+      { es: 'CDN jsDelivr · Caching distribuido', en: 'jsDelivr CDN · Distributed caching' },
     ],
     highlights: [
       {
-        es: 'Compilación desde fuente en Linux resolviendo dependencias nativas (APR, PCRE, Expat).',
-        en: 'Source build on Linux resolving native dependencies (APR, PCRE, Expat).',
+        es: 'Configuración de un repositorio en GitHub como origen versionado de activos multimedia.',
+        en: 'Uses a versioned GitHub repository as the origin store for multimedia assets.',
       },
       {
-        es: 'Configuración de virtual hosts, autenticación htpasswd y depuración HTTP manual con logs y telnet.',
-        en: 'Configured virtual hosts, htpasswd auth, and low-level HTTP debugging via logs and telnet.',
+        es: 'Distribución y caching de activos multimedia a través de la CDN jsDelivr.',
+        en: 'Distributes and caches multimedia assets through the jsDelivr CDN.',
       },
       {
-        es: 'Demostración documentada de distribución y caching de recursos estáticos con GitHub y jsDelivr.',
-        en: 'Documented static asset delivery and distributed caching demo with GitHub and jsDelivr.',
+        es: 'Demostración documentada del flujo de entrega de recursos y comportamiento de caché en CDN.',
+        en: 'Documented demonstration of the asset streaming flow and CDN caching behavior.',
       },
     ],
-    tech: ['Linux', 'Apache HTTP 2.4', 'APR / PCRE', 'Virtual Hosts', 'htpasswd', 'jsDelivr CDN', 'HTTP'],
+    tech: ['CDN', 'jsDelivr', 'GitHub', 'HTTP', { es: 'Caching distribuido', en: 'Distributed Caching' }],
     repos: [
       {
         label: { es: 'Ver en GitHub', en: 'View on GitHub' },

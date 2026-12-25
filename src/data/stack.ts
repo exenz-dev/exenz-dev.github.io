@@ -87,7 +87,6 @@ export const STACK_CATEGORIES: StackCategory[] = [
       { name: 'Git' },
       { name: 'GitHub Actions' },
       { name: 'Linux' },
-      { name: 'Apache HTTP' },
       { name: 'Scrum / Kanban' },
       { name: 'LaTeX' },
     ],
