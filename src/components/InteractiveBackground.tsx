@@ -19,14 +19,15 @@ interface Ripple {
   alpha: number;
 }
 
-type IntensityMode = 'subtle' | 'expressive';
+type IntensityMode = 'subtle' | 'balanced' | 'expressive';
 
 /**
  * Reversible intensity switch:
- * - 'subtle' (default): calm, reading-first background reaction
+ * - 'subtle': calm, reading-first background reaction
+ * - 'balanced' (default): golden midpoint between subtle and expressive
  * - 'expressive': stronger original magnetic grid & glow
  */
-const ACTIVE_INTENSITY: IntensityMode = 'subtle';
+const ACTIVE_INTENSITY: IntensityMode = 'balanced';
 
 const INTENSITY_PRESETS = {
   subtle: {
@@ -54,6 +55,32 @@ const INTENSITY_PRESETS = {
     crosshairArm: 3.2,
     crosshairDark: 0.45,
     crosshairLight: 0.38,
+  },
+  balanced: {
+    haloRadius: 330,
+    haloDark: 0.065,
+    haloLight: 0.042,
+    influenceRadius: 195,
+    ambientDrift: 1.0,
+    pushStrength: 13,
+    ripplePush: 12,
+    rippleRingDark: 0.21,
+    rippleRingLight: 0.16,
+    edgeDark: 0.22,
+    edgeLight: 0.18,
+    spokeRadius: 108,
+    spokeDark: 0.16,
+    spokeLight: 0.12,
+    dotBaseDark: 0.115,
+    dotBaseLight: 0.11,
+    dotBoostDark: 0.55,
+    dotBoostLight: 0.5,
+    dotBaseRadius: 1.1,
+    dotBoostRadius: 1.3,
+    crosshairThreshold: 0.67,
+    crosshairArm: 3.8,
+    crosshairDark: 0.65,
+    crosshairLight: 0.55,
   },
   expressive: {
     haloRadius: 360,
@@ -395,7 +422,7 @@ export function InteractiveBackground({
         const e = n.energy;
 
         const radius = cfg.dotBaseRadius + e * cfg.dotBoostRadius;
-        const alpha = Math.min(0.65, baseAlpha + e * boostAlpha);
+        const alpha = Math.min(0.8, baseAlpha + e * boostAlpha);
         ctx.fillStyle = `rgba(${e > 0.25 ? accent : dot}, ${alpha})`;
         ctx.beginPath();
         ctx.arc(x, y, radius, 0, Math.PI * 2);

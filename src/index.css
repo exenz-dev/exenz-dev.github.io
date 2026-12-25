@@ -15,7 +15,7 @@
 :root {
   color-scheme: light;
   --bg-base: #fafafa;
-  --bg-surface: rgba(255, 255, 255, 0.9);
+  --bg-surface: rgba(255, 255, 255, 0.88);
   --bg-surface-strong: rgba(255, 255, 255, 0.96);
   --bg-chip: rgba(0, 0, 0, 0.045);
   --bg-chip-hover: rgba(0, 0, 0, 0.09);
@@ -41,7 +41,7 @@
 .dark {
   color-scheme: dark;
   --bg-base: #000000;
-  --bg-surface: rgba(12, 12, 14, 0.84);
+  --bg-surface: rgba(12, 12, 14, 0.78);
   --bg-surface-strong: rgba(10, 10, 12, 0.95);
   --bg-chip: rgba(255, 255, 255, 0.055);
   --bg-chip-hover: rgba(255, 255, 255, 0.11);
