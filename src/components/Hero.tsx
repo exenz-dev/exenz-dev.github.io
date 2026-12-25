@@ -152,7 +152,7 @@ export function Hero() {
                         en: 'Professional portrait of Sergio Sampedro Guerrero',
                       })}
                       onError={() => setPhotoFailed(true)}
-                      className="h-full w-full origin-top -translate-x-[3.5%] scale-[1.22] object-cover object-top transition-transform duration-500 group-hover:scale-[1.26]"
+                      className="h-full w-full origin-top -translate-x-[3.5%] scale-[1.11] object-cover object-top transition-transform duration-500 group-hover:scale-[1.15]"
                     />
                     <div
                       aria-hidden="true"
