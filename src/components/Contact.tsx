@@ -147,7 +147,7 @@ export function Contact() {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 rounded-2xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[var(--accent)]/20 transition-colors hover:bg-[var(--accent-hover)]"
+                className="inline-flex items-center gap-2 rounded-2xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-foreground)] shadow-lg shadow-[var(--accent)]/15 transition-colors hover:bg-[var(--accent-hover)]"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>{t({ es: 'Enviar correo', en: 'Send email' })}</span>

@@ -70,7 +70,7 @@ export function Projects() {
               onClick={() => setSelectedCategory(category.id)}
               className={`relative isolate cursor-pointer rounded-xl px-3.5 py-2 font-mono text-xs font-medium transition-colors ${
                 isSelected
-                  ? 'border border-transparent text-white'
+                  ? 'border border-transparent text-[var(--accent-foreground)]'
                   : 'border border-[var(--border-subtle)] bg-[var(--bg-chip)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -191,7 +191,7 @@ export function Projects() {
                         e.stopPropagation();
                         setActiveProject(featuredProject);
                       }}
-                      className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+                      className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2.5 text-xs font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
                     >
                       <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{t({ es: 'Ver detalle', en: 'View details' })}</span>

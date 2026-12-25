@@ -116,7 +116,7 @@ export function Navbar() {
                   aria-pressed={selected}
                   className={`relative isolate cursor-pointer rounded-lg px-2 py-1 font-medium uppercase transition-colors ${
                     selected
-                      ? 'text-white'
+                      ? 'text-[var(--accent-foreground)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -169,7 +169,7 @@ export function Navbar() {
             whileTap={{ scale: 0.97 }}
             href={PROFILE.cvPath}
             download={PROFILE.cvFileName}
-            className="hidden items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-hover)] sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-foreground)] shadow-sm transition-colors hover:bg-[var(--accent-hover)] sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>CV</span>
@@ -238,7 +238,7 @@ export function Navbar() {
                 href={PROFILE.cvPath}
                 download={PROFILE.cvFileName}
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>{t({ es: 'Descargar CV (PDF)', en: 'Download CV (PDF)' })}</span>

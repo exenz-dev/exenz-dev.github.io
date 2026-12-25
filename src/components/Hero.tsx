@@ -70,7 +70,7 @@ export function Hero() {
                   whileTap={{ scale: 0.98 }}
                   href={PROFILE.cvPath}
                   download={PROFILE.cvFileName}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[var(--accent)]/20 transition-colors hover:bg-[var(--accent-hover)]"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-foreground)] shadow-lg shadow-[var(--accent)]/15 transition-colors hover:bg-[var(--accent-hover)]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>{t({ es: 'Descargar CV (PDF)', en: 'Download CV (PDF)' })}</span>
@@ -173,7 +173,7 @@ export function Hero() {
                   <span className="font-mono text-[11px] font-medium text-zinc-100">
                     @exenz-dev
                   </span>
-                  <span className="font-mono text-[11px] text-blue-400">
+                  <span className="font-mono text-[11px] text-zinc-300">
                     EPSC · UCO
                   </span>
                 </div>

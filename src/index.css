@@ -8,8 +8,67 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+/* ============================================================================
+ * PALETTE 1 (DEFAULT): Pure Monochrome Black & White (Black primary)
+ * Reversible: change data-palette="monochrome" -> "cobalt" in index.html
+ * ============================================================================ */
 :root {
   color-scheme: light;
+  --bg-base: #fafafa;
+  --bg-surface: rgba(255, 255, 255, 0.86);
+  --bg-surface-strong: rgba(255, 255, 255, 0.96);
+  --bg-chip: rgba(0, 0, 0, 0.045);
+  --bg-chip-hover: rgba(0, 0, 0, 0.09);
+  --border-subtle: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.2);
+  --border-hover: rgba(0, 0, 0, 0.45);
+  --accent: #09090b;
+  --accent-foreground: #ffffff;
+  --accent-hover: #27272a;
+  --accent-soft: rgba(9, 9, 11, 0.075);
+  --accent-spotlight: rgba(0, 0, 0, 0.06);
+  --status-active: #09090b;
+  --status-active-soft: rgba(9, 9, 11, 0.07);
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --grid-line: rgba(0, 0, 0, 0.045);
+  --ambient-top: rgba(0, 0, 0, 0.045);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -12px rgba(0, 0, 0, 0.08);
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-base: #000000;
+  --bg-surface: rgba(12, 12, 14, 0.8);
+  --bg-surface-strong: rgba(10, 10, 12, 0.95);
+  --bg-chip: rgba(255, 255, 255, 0.055);
+  --bg-chip-hover: rgba(255, 255, 255, 0.11);
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --border-hover: rgba(255, 255, 255, 0.46);
+  --accent: #ffffff;
+  --accent-foreground: #050505;
+  --accent-hover: #e4e4e7;
+  --accent-soft: rgba(255, 255, 255, 0.085);
+  --accent-spotlight: rgba(255, 255, 255, 0.1);
+  --status-active: #ffffff;
+  --status-active-soft: rgba(255, 255, 255, 0.085);
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --grid-line: rgba(255, 255, 255, 0.042);
+  --ambient-top: rgba(255, 255, 255, 0.065);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 20px 44px -18px rgba(0, 0, 0, 0.85);
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* ============================================================================
+ * PALETTE 2 (PRESERVED): Charcoal + Sober Cobalt
+ * Activate instantly by setting data-palette="cobalt" on <html> in index.html
+ * ============================================================================ */
+:root[data-palette="cobalt"] {
   --bg-base: #f8fafc;
   --bg-surface: rgba(255, 255, 255, 0.8);
   --bg-surface-strong: rgba(255, 255, 255, 0.96);
@@ -19,6 +78,7 @@
   --border-strong: rgba(9, 9, 11, 0.16);
   --border-hover: rgba(37, 99, 235, 0.42);
   --accent: #2563eb;
+  --accent-foreground: #ffffff;
   --accent-hover: #1d4ed8;
   --accent-soft: rgba(37, 99, 235, 0.1);
   --accent-spotlight: rgba(37, 99, 235, 0.12);
@@ -29,12 +89,9 @@
   --text-muted: #71717a;
   --grid-line: rgba(9, 9, 11, 0.04);
   --ambient-top: rgba(37, 99, 235, 0.08);
-  --card-shadow: 0 1px 2px rgba(9, 9, 11, 0.04), 0 12px 32px -12px rgba(9, 9, 11, 0.08);
-  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.dark {
-  color-scheme: dark;
+.dark[data-palette="cobalt"] {
   --bg-base: #09090b;
   --bg-surface: rgba(21, 21, 25, 0.72);
   --bg-surface-strong: rgba(18, 18, 22, 0.95);
@@ -44,6 +101,7 @@
   --border-strong: rgba(255, 255, 255, 0.15);
   --border-hover: rgba(59, 130, 246, 0.42);
   --accent: #3b82f6;
+  --accent-foreground: #ffffff;
   --accent-hover: #60a5fa;
   --accent-soft: rgba(59, 130, 246, 0.15);
   --accent-spotlight: rgba(59, 130, 246, 0.19);
@@ -54,8 +112,6 @@
   --text-muted: #71717a;
   --grid-line: rgba(255, 255, 255, 0.028);
   --ambient-top: rgba(59, 130, 246, 0.1);
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 40px -16px rgba(0, 0, 0, 0.65);
-  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 @layer base {
@@ -86,8 +142,8 @@
   }
 
   ::selection {
-    background-color: var(--accent-soft);
-    color: var(--text-primary);
+    background-color: var(--accent);
+    color: var(--accent-foreground);
   }
 
   :focus-visible {
@@ -96,7 +152,7 @@
   }
 }
 
-/* Architectural subtle background grid + soft cobalt zenith glow */
+/* Architectural subtle background grid + soft zenith light */
 .bg-architectural-grid {
   background-image:
     radial-gradient(ellipse 75% 48% at 50% -6%, var(--ambient-top), transparent 72%),
