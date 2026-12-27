@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
@@ -10,30 +10,81 @@ export function Navbar() {
   const { lang, setLang, t } = useLanguage();
   const [activeSection, setActiveSection] = useState<string>('inicio');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const clickLockUntilRef = useRef<number>(0);
+
+  const handleNavClick = (sectionId: string) => {
+    clickLockUntilRef.current = performance.now() + 750;
+    setActiveSection(sectionId);
+    setMobileOpen(false);
+  };
 
   useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-    if (sections.length === 0) return;
+    let rafId = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5],
+    const updateActiveSection = () => {
+      rafId = 0;
+      if (performance.now() < clickLockUntilRef.current) return;
+
+      const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
+        (el): el is HTMLElement => Boolean(el)
+      );
+      if (sections.length === 0) return;
+
+      const scrollY = window.scrollY;
+      const viewportHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (scrollY <= 40) {
+        setActiveSection(sections[0].id);
+        return;
       }
-    );
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+      if (scrollY + viewportHeight >= docHeight - 24) {
+        setActiveSection(sections[sections.length - 1].id);
+        return;
+      }
+
+      // Reference line right below the floating navbar (~30% down the viewport)
+      const activationLine = Math.min(viewportHeight * 0.32, 260);
+      let current = sections[0].id;
+
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= activationLine) {
+          current = section.id;
+        } else {
+          break;
+        }
+      }
+
+      setActiveSection(current);
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    const releaseClickLock = () => {
+      clickLockUntilRef.current = 0;
+      scheduleUpdate();
+    };
+
+    updateActiveSection();
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    window.addEventListener('wheel', releaseClickLock, { passive: true });
+    window.addEventListener('touchstart', releaseClickLock, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('wheel', releaseClickLock);
+      window.removeEventListener('touchstart', releaseClickLock);
+    };
   }, []);
 
   useEffect(() => {
@@ -53,7 +104,7 @@ export function Navbar() {
         {/* Brand monogram */}
         <a
           href="#inicio"
-          onClick={() => setActiveSection('inicio')}
+          onClick={() => handleNavClick('inicio')}
           className="group flex items-center gap-2.5 rounded-xl px-1.5 py-1 transition-colors hover:text-[var(--accent)]"
           aria-label={t({
             es: 'Sergio Sampedro Guerrero - Ir al inicio',
@@ -76,7 +127,7 @@ export function Navbar() {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  onClick={() => setActiveSection(item.id)}
+                  onClick={() => handleNavClick(item.id)}
                   aria-current={isActive ? 'location' : undefined}
                   className={`relative isolate rounded-xl px-3 py-1.5 text-sm font-medium transition-colors ${
                     isActive
@@ -211,10 +262,7 @@ export function Navbar() {
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      onClick={() => {
-                        setActiveSection(item.id);
-                        setMobileOpen(false);
-                      }}
+                      onClick={() => handleNavClick(item.id)}
                       className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                         isActive
                           ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
