@@ -15,7 +15,13 @@ import { ProjectModal } from './ProjectModal';
 export function Projects() {
   const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategoryId>('all');
+  const [hasFiltered, setHasFiltered] = useState(false);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+
+  const handleSelectCategory = (categoryId: ProjectCategoryId) => {
+    setHasFiltered(true);
+    setSelectedCategory(categoryId);
+  };
 
   const filteredProjects = useMemo(() => {
     if (selectedCategory === 'all') return PROJECTS;
@@ -67,7 +73,7 @@ export function Projects() {
               type="button"
               role="tab"
               aria-selected={isSelected}
-              onClick={() => setSelectedCategory(category.id)}
+              onClick={() => handleSelectCategory(category.id)}
               className={`relative isolate cursor-pointer rounded-xl px-3.5 py-2 font-mono text-xs font-medium transition-colors ${
                 isSelected
                   ? 'border border-transparent text-[var(--accent-foreground)]'
@@ -90,26 +96,31 @@ export function Projects() {
       {/* Featured Personal In-Development Project (Full-Width Bento Showcase) */}
       <AnimatePresence mode="popLayout">
         {featuredProject && (
-          <BentoCard
+          <motion.div
             key={featuredProject.id}
             layout
-            accentRim
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 18, scale: 0.98 }}
+            animate={hasFiltered ? { opacity: 1, y: 0, scale: 1 } : undefined}
+            whileInView={!hasFiltered ? { opacity: 1, y: 0, scale: 1 } : undefined}
+            viewport={{ once: true, amount: 0.12 }}
             exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: 0.35 }}
-            className="mb-5 cursor-pointer"
-            role="button"
-            tabIndex={0}
-            aria-label={`${t(featuredProject.title)} — ${t({ es: 'Abrir detalle', en: 'Open details' })}`}
-            onClick={() => setActiveProject(featuredProject)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setActiveProject(featuredProject);
-              }
-            }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-5"
           >
+            <BentoCard
+              accentRim
+              className="cursor-pointer"
+              role="button"
+              tabIndex={0}
+              aria-label={`${t(featuredProject.title)} — ${t({ es: 'Abrir detalle', en: 'Open details' })}`}
+              onClick={() => setActiveProject(featuredProject)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActiveProject(featuredProject);
+                }
+              }}
+            >
             <div className="relative p-6 sm:p-8">
               {/* Subtle top cobalt highlight bar */}
               <div
@@ -212,7 +223,8 @@ export function Projects() {
                 </div>
               </div>
             </div>
-          </BentoCard>
+            </BentoCard>
+          </motion.div>
         )}
       </AnimatePresence>
 
@@ -238,25 +250,34 @@ export function Projects() {
           >
             <AnimatePresence mode="popLayout">
               {universityProjects.map((project, index) => (
-                <BentoCard
+                <motion.div
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, y: 16, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                  animate={hasFiltered ? { opacity: 1, y: 0, scale: 1 } : undefined}
+                  whileInView={!hasFiltered ? { opacity: 1, y: 0, scale: 1 } : undefined}
+                  viewport={{ once: true, amount: 0.12 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.2) }}
-                  className="cursor-pointer"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`${t(project.title)} — ${t({ es: 'Abrir detalle', en: 'Open details' })}`}
-                  onClick={() => setActiveProject(project)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setActiveProject(project);
-                    }
+                  transition={{
+                    duration: 0.32,
+                    delay: Math.min(index * 0.04, 0.2),
+                    ease: [0.22, 1, 0.36, 1],
                   }}
+                  className="h-full"
                 >
+                  <BentoCard
+                    className="h-full cursor-pointer"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${t(project.title)} — ${t({ es: 'Abrir detalle', en: 'Open details' })}`}
+                    onClick={() => setActiveProject(project)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveProject(project);
+                      }
+                    }}
+                  >
                   <article className="flex h-full flex-col justify-between p-6">
                     <div>
                       {/* Origin & category tags */}
@@ -353,7 +374,8 @@ export function Projects() {
                       </div>
                     </div>
                   </article>
-                </BentoCard>
+                  </BentoCard>
+                </motion.div>
               ))}
             </AnimatePresence>
           </motion.div>
